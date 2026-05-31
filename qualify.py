@@ -59,7 +59,7 @@ def qualify_lead(name: str, company: str, use_case: str, budget: float, message:
 
 
 @app.function(image=image)
-@modal.web_endpoint(method="POST")
+@modal.fastapi_endpoint(method="POST")
 def qualify(data: dict) -> dict:
     """Classify an inbound lead.
 
@@ -82,7 +82,7 @@ def qualify(data: dict) -> dict:
 
 
 @app.function(image=image)
-@modal.web_endpoint(method="GET")
+@modal.fastapi_endpoint(method="GET")
 def health() -> dict:
     """Liveness check."""
     return {"status": "ok", "service": "lead-qualifier"}
