@@ -197,6 +197,54 @@ main {
   border-color: orange;
 }
 
+/* Recent Projects */
+.projects-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elevated);
+  border: 1px solid #21262D;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card:hover {
+  /* Match the skills cards: lift slightly and turn the border orange */
+  transform: translateY(-4px);
+  border-color: orange;
+}
+
+.project-title {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.project-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.project-link {
+  /* Push the link to the bottom so cards of differing text length align */
+  margin-top: auto;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-family: monospace;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
 /* Contact */
 .contact {
   text-align: center;
@@ -245,6 +293,10 @@ main {
 
   .skills-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
   }
 
   .section {
