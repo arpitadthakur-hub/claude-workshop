@@ -1,12 +1,30 @@
 :root {
+  /* Dark theme is the default (applies even before JS runs). */
   --bg: #0D1117;
   --bg-elevated: #161B22;
   --text: #FFFFFF;
   --text-muted: #8B949E;
   --accent: #D4623A;
   --accent-hover: #E07A56;
+  --border: #21262D;
+  --nav-bg: rgba(13, 17, 23, 0.85);
+  --hero-top: #1C2333;
+  --hero-bottom: #0D1117;
   --max-width: 760px;
   --radius: 8px;
+}
+
+/* Light theme: only the colors that change are overridden;
+   --accent stays the same in both themes. */
+html[data-theme='light'] {
+  --bg: #FFFFFF;
+  --bg-elevated: #F3F4F6;
+  --text: #0D1117;
+  --text-muted: #57606A;
+  --border: #D8DEE4;
+  --nav-bg: rgba(255, 255, 255, 0.85);
+  --hero-top: #EEF2F7;
+  --hero-bottom: #FFFFFF;
 }
 
 * {
@@ -27,6 +45,8 @@ body {
   -webkit-font-smoothing: antialiased;
   /* The full-bleed (100vw) section dividers must not introduce a horizontal scrollbar. */
   overflow-x: hidden;
+  /* Smoothly cross-fade colors when switching theme. */
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Navigation */
@@ -39,7 +59,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 2rem;
-  background: rgba(13, 17, 23, 0.85);
+  background: var(--nav-bg);
   backdrop-filter: blur(10px);
   z-index: 100;
 }
@@ -66,6 +86,35 @@ body {
 
 .nav-links a:hover {
   color: var(--accent);
+}
+
+/* Groups the nav links and the theme toggle together on the right. */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Dark/light theme toggle button (top-right of the header). */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
 }
 
 /* Layout */
@@ -115,7 +164,7 @@ main {
      Distinct top/bottom colors so it no longer reads as flat. */
   background:
     radial-gradient(circle at 72% 22%, rgba(212, 98, 58, 0.18), transparent 55%),
-    linear-gradient(to bottom, #1C2333 0%, #0D1117 70%);
+    linear-gradient(to bottom, var(--hero-top) 0%, var(--hero-bottom) 70%);
 }
 
 /* Keep hero text within a comfortable reading width while the
@@ -183,7 +232,7 @@ main {
 
 .skill-card {
   background: var(--bg-elevated);
-  border: 1px solid #21262D;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.2rem 1rem;
   text-align: center;
@@ -194,7 +243,7 @@ main {
 .skill-card:hover {
   /* Lift the tag slightly and turn its border orange */
   transform: translateY(-4px);
-  border-color: orange;
+  border-color: var(--accent);
 }
 
 /* Recent Projects */
@@ -209,7 +258,7 @@ main {
   display: flex;
   flex-direction: column;
   background: var(--bg-elevated);
-  border: 1px solid #21262D;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.5rem;
   transition: transform 0.2s ease, border-color 0.2s ease;
@@ -218,7 +267,7 @@ main {
 .project-card:hover {
   /* Match the skills cards: lift slightly and turn the border orange */
   transform: translateY(-4px);
-  border-color: orange;
+  border-color: var(--accent);
 }
 
 .project-title {
